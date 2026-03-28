@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Maddie</title>
+  <meta name="description" content="A personal birthday page for Maddie - happy 18th!">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Caveat:wght@400;700&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0f14;
+      --panel: #0f172a;
+      --accent: #93c5fd;
+      --accent-2: #3b82f6;
+      --text: #f8fafc;
+      --muted: #64748b;
+      --border: rgba(147,197,253,0.12);
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(59,130,246,0.15), transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.2;
+      z-index: 20;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+    .hero, .closer, .section { position: relative; z-index: 1; }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-inner { max-width: 760px; }
+    .pre-title, .scroll-hint, .tiny-note, .reaction-q, .splash-tag, .splash-fine {
+      font-family: "Caveat", cursive;
+    }
+    .pre-title {
+      color: var(--accent);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: rise 0.7s ease 0.2s forwards;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 300;
+      line-height: 0.9;
+      font-size: clamp(4rem, 16vw, 9rem);
+      opacity: 0;
+      animation: rise 0.8s ease 0.45s forwards;
+    }
+    h1 span {
+      display: block;
+      font-style: italic;
+      background: linear-gradient(135deg, #dbeafe, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-line {
+      margin-top: 1.75rem;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      opacity: 0;
+      animation: rise 0.7s ease 0.7s forwards;
+    }
+    .cake-wrap, .scroll-hint {
+      opacity: 0;
+      animation: rise 0.7s ease 1s forwards;
+    }
+    .scroll-hint {
+      margin-top: 1.2rem;
+      color: var(--muted);
+      font-size: 1rem;
+      animation-delay: 1.2s;
+    }
+    .wrap {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+    .section, .closer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+    }
+    .opening p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      line-height: 1.65;
+      color: rgba(248,250,252,0.88);
+    }
+    .letter p, .closer-msg, .egg-msg {
+      color: rgba(248,250,252,0.74);
+      line-height: 1.95;
+      font-weight: 300;
+    }
+    .letter p + p { margin-top: 1.25rem; }
+    .pk { color: var(--accent); font-style: italic; }
+    .cake-btn, .ghost-btn, .splash-btn {
+      border: 1px solid rgba(147,197,253,0.24);
+      background: rgba(147,197,253,0.03);
+      color: var(--accent);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .cake-btn:hover, .ghost-btn:hover, .splash-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      border-color: var(--accent);
+      background: rgba(147,197,253,0.08);
+    }
+    .cake-btn, .splash-btn {
+      padding: 0.8rem 1.8rem;
+      font: 1.1rem "Caveat", cursive;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .ghost-btn { padding: 0.65rem 1.35rem; font: 1.05rem "Caveat", cursive; color: var(--text); }
+    .scratch-wrap {
+      position: relative;
+      margin: 1rem auto 0;
+      width: min(100%, 520px);
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .scratch-label, .tiny-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .scratch-reveal {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(59,130,246,0.14), rgba(147,197,253,0.08));
+      padding: 1.2rem 1.4rem;
+      text-align: center;
+    }
+    .scratch-reveal p {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+    }
+    .reaction-section, .closer { text-align: center; }
+    .ice-hold {
+      background: none;
+      border: 1px solid rgba(147,197,253,0.2);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .closer-big {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 9vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .closer-big strong {
+      font-weight: 600;
+      background: linear-gradient(135deg, #dbeafe, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .closer-sign { color: var(--accent); font: 1.2rem "Caveat", cursive; margin-top: 1.2rem; cursor: pointer; }
+    .ice-area { text-align: center; padding-bottom: 1rem; }
+    .ice-hold {
+      border-radius: 999px;
+      padding: 0.6rem 0.9rem;
+      font-size: 2rem;
+    }
+    .reaction-pair {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .reaction-line {
+      min-height: 2rem;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .reaction-line.show { opacity: 1; transform: none; }
+    .toast, .egg-modal, .splash { position: fixed; inset: 0; }
+    .toast {
+      inset: auto auto 1.5rem 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      padding: 0.7rem 1.4rem;
+      border: 1px solid rgba(147,197,253,0.25);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f172a, #0b1120);
+      color: var(--accent);
+      font: 1.05rem "Caveat", cursive;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      z-index: 23;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+    .toast.show { opacity: 1; pointer-events: auto; visibility: visible; transform: translateX(-50%) translateY(-8px); }
+    .egg-modal, .splash {
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: rgba(11,15,20,0.92);
+      z-index: 25;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .egg-modal { transition: opacity 0.35s ease, visibility 0.35s ease; }
+    .egg-modal { opacity: 0; pointer-events: none; visibility: hidden; }
+    .egg-modal.show { opacity: 1; pointer-events: auto; visibility: visible; }
+    .splash.hide { opacity: 0; pointer-events: none; visibility: hidden; }
+    .egg-box, .splash-box {
+      width: min(100%, 420px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0f172a, #0b1120);
+      padding: 2rem;
+      text-align: center;
+    }
+    .egg-title, .splash-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      font-style: italic;
+      margin-bottom: 0.7rem;
+    }
+    .egg-emoji { font-size: 2.5rem; display: block; margin-bottom: 0.6rem; }
+    .egg-close { margin-top: 1.2rem; }
+    .disclaimer {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+      text-align: center;
+      color: rgba(248,250,252,0.45);
+      font: italic 1rem "Caveat", cursive;
+      line-height: 1.8;
+    }
+    .r { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .r.on { opacity: 1; transform: none; }
+    .float-heart {
+      position: fixed;
+      font-size: 1.3rem;
+      pointer-events: none;
+      z-index: 12;
+      animation: floatUp 1.2s ease forwards;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes floatUp { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-110px) scale(1.4); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .pre-title, h1, .hero-line, .cake-wrap, .scroll-hint, .r { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+    <div class="splash-box">
+      <p class="splash-tag">warning</p>
+      <h2 class="splash-title" id="splashTitle">⚠️ this page was partially built by an actual bot — <span style="color:var(--accent)">an ai</span>. to win an argument. with you.</h2>
+      <p class="egg-msg">the bot consulted another bot to help write the code, and saw absolutely nothing wrong with that.<br><br>the human also saw nothing wrong with that.</p>
+      <button class="splash-btn" id="splashClose" type="button">okay, noted. let me in.</button>
+    </div>
+  </div>
+
+  <section class="hero" aria-label="Birthday greeting for Maddie">
+    <div class="hero-inner">
+      <p class="pre-title">✦ april 5, 2008 → today ✦</p>
+      <h1>happy<br><span>birthday</span></h1>
+      <p class="hero-line">Maddie</p>
+      <div class="cake-wrap">
+        <button class="cake-btn" id="cakeBtn" type="button" aria-label="Tap to celebrate with confetti">
+          <span aria-hidden="true">🎂</span>
+          tap to celebrate
+        </button>
+      </div>
+      <p class="scroll-hint">scroll down to read ↓</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="section opening r" aria-label="Opening message">
+      <p>okay, let's get one thing straight. you accused me of being a bottt, which activated my programming to over-engineer a birthday response to prove my humanity.</p>
+    </section>
+
+    <article class="section letter r" aria-label="Birthday letter">
+      <p>you turned 18 today, which means in 2008 someone arrived who would one day diagnose a perfectly normal human as a bottt based purely on punctuation.</p>
+      <p>somewhere out there, an actual bot is processing millions of documents and advancing civilisation. meanwhile, you put me in the same category because I used a full stop and wrote full sentences. I <span class="pk">went to school</span> for that, full stop.</p>
+      <p>we're still pretty new to each other, but talking to you is fun, which feels like a bug in the system 😂. and you do not need years to spot an objectively chaotic human being.</p>
+      <p>this was supposed to be something basic, but it got a bit out of hand. I wanted some coding practice, and you just happened to accuse me of being a bottt at exactly the wrong time. so this exists purely because I made questionable decisions and didn't stop coding. consider it a wildly overcomplicated <span class="pk">happy birthday</span>. and don't flatter yourself too much. this is what happens when you call someone a bottt and they respond like a slightly unstable software update.</p>
+      <p>anyways best of luck for your exam.</p>
+      <p>I only built this to win the argument. once you admit I'm not a bottt, I'm deleting the server.</p>
+    </article>
+
+    <section class="section r" aria-label="Scratch card with hidden message">
+      <p class="scratch-label" id="scratchHint">psst. tap to unlock then scratch 👇</p>
+      <div class="scratch-wrap" id="scratchWrap" tabindex="0" role="button" aria-describedby="scratchHint" aria-label="Scratch card, tap or press Enter to unlock">
+        <div class="scratch-reveal">
+          <p>you called someone a bottt and they responded by building you an entire website. you are being out-humaned by a bottt. reflect on this.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent);font-size:1.25rem;margin-top:0.9rem;line-height:1.2;">happy birthday maddie</p>
+          <p style="font-size:0.82rem;color:rgba(248,250,252,0.95);letter-spacing:0.01em;margin-top:0.15rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;line-height:1.4;">good person, good friend</p>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch here to reveal a hidden birthday message"></canvas>
+      </div>
+      <p class="tiny-note" style="margin-top:1rem;">there's more below ↓</p>
+    </section>
+
+    <section class="closer r" aria-label="Closing message">
+      <p class="closer-big">happy 18th,<br><strong>sweet scoop maddie</strong></p>
+      <p class="closer-msg">I hope your birthday is at least 60% less chaotic than you usually are. and also the scratch card was not in the original plan. honestly none of this was. it just escalated into a very unnecessary amount of code.</p>
+      <p class="closer-sign" id="bottSign" tabindex="0" role="button" aria-label="Click for a surprise from the bottt">from, your friendly neighbourhood bottt ✦</p>
+      <p class="tiny-note" style="margin-top:0.6rem;">p.p.s. this is a one-time event. don't expect a sequel.</p>
+    </section>
+
+    <div class="ice-area">
+      <button class="ice-hold" id="iceHold" type="button" aria-label="Tap for a surprise">🍦</button>
+    </div>
+
+    <section class="section reaction-section r" aria-label="Was this made by a bottt or not">
+      <p class="reaction-q">okay but was this made by a bottt or not</p>
+      <div class="reaction-pair" role="group" aria-label="Verdict buttons">
+        <button class="ghost-btn" type="button" id="btnBottt">🤖 definitely a bottt</button>
+        <button class="ghost-btn" type="button" id="btnNotBottt">🤝 not a bottt actually</button>
+      </div>
+      <p class="reaction-line" id="reactionLine" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div class="egg-modal" id="eggModal" role="dialog" aria-modal="true" aria-labelledby="eggTitle" aria-describedby="eggMsg">
+    <div class="egg-box">
+      <span class="egg-emoji" id="eggEmoji" aria-hidden="true">🍦</span>
+      <h2 class="egg-title" id="eggTitle">you found it</h2>
+      <p class="egg-msg" id="eggMsg"></p>
+      <button class="ghost-btn egg-close" id="eggClose" type="button">close ✦</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">wait you actually read all of it? 👀</div>
+
+  <div class="disclaimer">
+    <p>i hope you liked this :)<br>if any jokes or anything i said hurt you, don't worry, I'll patch those things in a future update. 🤖</p>
+  </div>
+
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const splash = byId("splash");
+    const splashClose = byId("splashClose");
+    const cakeBtn = byId("cakeBtn");
+    const scratchWrap = byId("scratchWrap");
+    const scratchCanvas = byId("scratchCanvas");
+    const scratchHint = byId("scratchHint");
+    const bottSign = byId("bottSign");
+    const iceHold = byId("iceHold");
+    const btnBottt = byId("btnBottt");
+    const btnNotBottt = byId("btnNotBottt");
+    const reactionLine = byId("reactionLine");
+    const toast = byId("toast");
+    const eggModal = byId("eggModal");
+    const eggEmoji = byId("eggEmoji");
+    const eggTitle = byId("eggTitle");
+    const eggMsg = byId("eggMsg");
+    const eggClose = byId("eggClose");
+
+    const floatingEmojis = ["🤖", "⭐", "🍦", "🎮", "💫", "🎊", "🎈"];
+    const confettiColors = ["#93c5fd", "#bfdbfe", "#3b82f6", "#f8fafc", "#60a5fa"];
+    const skipClosest = ["#cakeBtn", "#iceHold", "#scratchWrap", "#btnBottt", "#btnNotBottt", "#eggModal", "#toast", "#bottSign"];
+    let confetti = [];
+    let confettiFrame = null;
+    let toastShown = false;
+    let toastTimer = null;
+    let scratchCtx = null;
+    let scratchEnabled = false;
+    let scratching = false;
+    let scratchDone = false;
+    let scratchCheckTimer = null;
+
+    function closeSplash() {
+      if (!splash || splash.classList.contains("hide")) return;
+      splash.classList.add("hide");
+    }
+
+    if (splashClose) splashClose.addEventListener("click", closeSplash);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (splash && !splash.classList.contains("hide")) closeSplash();
+        if (eggModal && eggModal.classList.contains("show")) closeEgg();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("on");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".r").forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll(".r").forEach((el) => el.classList.add("on"));
+    }
+
+    function tickConfetti() {
+      let alive = false;
+      for (let i = confetti.length - 1; i >= 0; i -= 1) {
+        const piece = confetti[i];
+        piece.vy += 0.42;
+        piece.x += piece.vx;
+        piece.y += piece.vy;
+        piece.r += 8;
+        piece.o -= 0.015;
+        if (piece.o <= 0 || piece.y > window.innerHeight + 120) {
+          piece.el.remove();
+          confetti.splice(i, 1);
+          continue;
+        }
+        piece.el.style.transform = "translate(" + piece.x + "px," + piece.y + "px) rotate(" + piece.r + "deg)";
+        piece.el.style.opacity = piece.o;
+        alive = true;
+      }
+      confettiFrame = alive ? requestAnimationFrame(tickConfetti) : null;
+    }
+
+    function launchConfetti(x, y, count = window.innerWidth < 640 ? 22 : 38) {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i += 1) {
+        const el = document.createElement("div");
+        const size = 6 + Math.random() * 7;
+        el.style.cssText = "position:fixed;left:" + x + "px;top:" + y + "px;width:" + size + "px;height:" + size + "px;background:" + confettiColors[(Math.random() * confettiColors.length) | 0] + ";border-radius:" + (Math.random() > 0.5 ? "50%" : "2px") + ";pointer-events:none;z-index:14;";
+        fragment.appendChild(el);
+        confetti.push({ el, x: 0, y: 0, vx: (Math.random() - 0.5) * 13, vy: -(4 + Math.random() * 10), r: 0, o: 1 });
+      }
+      document.body.appendChild(fragment);
+      if (!confettiFrame) confettiFrame = requestAnimationFrame(tickConfetti);
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (skipClosest.some((selector) => target.closest(selector))) return;
+      const bubble = document.createElement("div");
+      bubble.className = "float-heart";
+      bubble.textContent = floatingEmojis[(Math.random() * floatingEmojis.length) | 0];
+      bubble.style.left = event.clientX - 12 + "px";
+      bubble.style.top = event.clientY - 12 + "px";
+      document.body.appendChild(bubble);
+      bubble.addEventListener("animationend", () => bubble.remove(), { once: true });
+    });
+
+    if (cakeBtn) {
+      let cakeTimer = null;
+      cakeBtn.addEventListener("click", () => {
+        const rect = cakeBtn.getBoundingClientRect();
+        launchConfetti(rect.left + rect.width / 2, rect.top);
+        cakeBtn.innerHTML = "<span aria-hidden='true'>🎉</span> boom. 🎉";
+        clearTimeout(cakeTimer);
+        cakeTimer = setTimeout(() => {
+          cakeBtn.innerHTML = "<span aria-hidden='true'>🎂</span> again?";
+        }, 3000);
+      });
+    }
+
+    function initScratch(tries = 0) {
+      if (!scratchWrap || !scratchCanvas || scratchDone || scratching) return;
+      const width = scratchWrap.offsetWidth;
+      const height = scratchWrap.offsetHeight;
+      if (!width || !height) {
+        if (tries < 8) setTimeout(() => initScratch(tries + 1), 120 + tries * 80);
+        return;
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      scratchCanvas.width = width * dpr;
+      scratchCanvas.height = height * dpr;
+      scratchCanvas.style.width = width + "px";
+      scratchCanvas.style.height = height + "px";
+      scratchCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+      if (!scratchCtx) return;
+      scratchCtx.setTransform(1, 0, 0, 1, 0, 0);
+      scratchCtx.scale(dpr, dpr);
+      const gradient = scratchCtx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "#0f172a");
+      gradient.addColorStop(1, "#111827");
+      scratchCtx.fillStyle = gradient;
+      scratchCtx.fillRect(0, 0, width, height);
+      scratchCtx.fillStyle = "rgba(147,197,253,0.72)";
+      scratchCtx.textAlign = "center";
+      scratchCtx.font = "bold 15px 'DM Sans'";
+      scratchCtx.fillText(scratchEnabled ? "now scratch! ✦" : "tap to unlock ✦", width / 2, height / 2 - 8);
+      scratchCtx.fillStyle = "rgba(147,197,253,0.42)";
+      scratchCtx.font = "13px 'DM Sans'";
+      scratchCtx.fillText(scratchEnabled ? "drag your finger or mouse" : "then scratch to reveal", width / 2, height / 2 + 14);
+    }
+
+    function unlockScratch() {
+      if (scratchDone) return;
+      if (!scratchCtx) initScratch();
+      if (!scratchCtx || scratchEnabled) return;
+      scratchEnabled = true;
+      if (scratchHint) scratchHint.textContent = "now scratch to reveal the message 👇";
+      initScratch();
+    }
+
+    function scratchPoint(event) {
+      const source = event.touches ? event.touches[0] : event;
+      const rect = scratchCanvas.getBoundingClientRect();
+      return { x: source.clientX - rect.left, y: source.clientY - rect.top };
+    }
+
+    function checkScratchReveal() {
+      scratchCheckTimer = null;
+      if (!scratchCtx || scratchDone) return;
+      const pixels = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      let total = 0;
+      for (let i = 3; i < pixels.length; i += 16) {
+        if (pixels[i] < 128) cleared += 1;
+        total += 1;
+      }
+      if (!total || cleared / total < 0.5) return;
+      scratchDone = true;
+      scratching = false;
+      scratchCanvas.style.transition = "opacity 0.6s ease";
+      scratchCanvas.style.opacity = "0";
+      scratchCanvas.style.pointerEvents = "none";
+      setTimeout(() => { if (document.contains(scratchCanvas)) scratchCanvas.remove(); scratchCtx = null; }, 700);
+      const rect = scratchWrap.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+
+    function performScratch(event) {
+      if (!scratchEnabled || !scratchCtx || scratchDone) return;
+      const point = scratchPoint(event);
+      scratchCtx.globalCompositeOperation = "destination-out";
+      scratchCtx.beginPath();
+      scratchCtx.arc(point.x, point.y, 28, 0, Math.PI * 2);
+      scratchCtx.fill();
+      scratchCtx.globalCompositeOperation = "source-over";
+      if (!scratchCheckTimer) scratchCheckTimer = setTimeout(checkScratchReveal, 220);
+    }
+
+    if (scratchCanvas) {
+      scratchCanvas.addEventListener("mousedown", (event) => {
+        if (!scratchEnabled) return unlockScratch();
+        scratching = true;
+        performScratch(event);
+      });
+      scratchCanvas.addEventListener("mousemove", (event) => {
+        if (!scratching) return;
+        performScratch(event);
+      });
+      scratchCanvas.addEventListener("touchstart", (event) => {
+        event.preventDefault();
+        if (!scratchEnabled) return unlockScratch();
+        scratching = true;
+        performScratch(event);
+      }, { passive: false });
+      scratchCanvas.addEventListener("touchmove", (event) => {
+        event.preventDefault();
+        if (!scratching) return;
+        performScratch(event);
+      }, { passive: false });
+      ["mouseup", "mouseleave", "touchend"].forEach((name) => {
+        scratchCanvas.addEventListener(name, () => { scratching = false; });
+      });
+    }
+    if (scratchWrap) {
+      scratchWrap.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        unlockScratch();
+      });
+    }
+    window.addEventListener("resize", () => { if (!scratchDone && document.contains(scratchCanvas)) initScratch(); }, { passive: true });
+    setTimeout(() => initScratch(), 150);
+
+    function setEgg(emoji, title, message) {
+      if (!eggModal || !eggEmoji || !eggTitle || !eggMsg) return;
+      eggEmoji.textContent = emoji;
+      eggTitle.textContent = title;
+      eggMsg.innerHTML = message;
+      eggModal.classList.add("show");
+      if (toast) toast.classList.remove("show");
+      if (eggClose) eggClose.focus();
+      launchConfetti(window.innerWidth / 2, window.innerHeight / 3, 26);
+    }
+
+    function closeEgg() {
+      if (!eggModal) return;
+      eggModal.classList.remove("show");
+    }
+
+    if (eggClose) eggClose.addEventListener("click", closeEgg);
+    if (eggModal) eggModal.addEventListener("click", (event) => {
+      if (event.target === eggModal) closeEgg();
+    });
+
+    function showToast() {
+      if (!toast || toastShown) return;
+      toastShown = true;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 5000);
+    }
+
+    if (toast) {
+      toast.addEventListener("click", () => {
+        clearTimeout(toastTimer);
+        toast.classList.remove("show");
+        setTimeout(() => setEgg("🌸", "you read all of it", "okay so you read all of it. that's on you. happy birthday for real ✨"), 280);
+      });
+    }
+
+    if ("IntersectionObserver" in window && iceHold) {
+      const toastObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          showToast();
+          toastObserver.disconnect();
+        }
+      }, { threshold: 0.3 });
+      setTimeout(() => toastObserver.observe(iceHold), 600);
+    } else {
+      setTimeout(showToast, 1200);
+    }
+
+    if (iceHold) {
+      iceHold.addEventListener("click", () => {
+        setEgg("🍦", "you tapped the ice cream", "congratulations. you have discovered the most useless easter egg on this page.<br><br>there is nothing here. this is the surprise.<br><br>...okay fine. happy birthday. go eat actual ice cream now, you clearly deserve it 🍦");
+      });
+    }
+
+    if (bottSign) {
+      bottSign.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          bottSign.click();
+        }
+      });
+      bottSign.addEventListener("click", () => {
+        setEgg("🤖", "running diagnostics...", "<div style='text-align:left;font-size:0.92rem;line-height:1.9;'>running final diagnostics...<br>❯ humor ............ dangerously high<br>❯ threat level ...... zero<br>❯ friend rating ..... good<br>❯ human rating ..... better<br>❯ bottt status ...... still debatable<br>scan complete.</div>");
+      });
+    }
+
+    function showReaction(text) {
+      if (!reactionLine) return;
+      reactionLine.classList.remove("show");
+      reactionLine.textContent = text;
+      requestAnimationFrame(() => requestAnimationFrame(() => reactionLine.classList.add("show")));
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && confettiFrame) {
+        cancelAnimationFrame(confettiFrame);
+        confettiFrame = null;
+        confetti.forEach(p => p.el.remove());
+        confetti = [];
+      }
+    });
+
+    if (btnBottt) btnBottt.addEventListener("click", () => showReaction("MADDIE. seek help."));
+    if (btnNotBottt) btnNotBottt.addEventListener("click", () => {
+      showReaction("I expect a formal apology in 3-5 business days.");
+      const rect = btnNotBottt.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top, 22);
+    });
+  </script>
+
+  <!-- ===== MADDIE ANALYTICS TRACKER ===== -->
+  <script>
+  (function () {
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm1Emb2U_0erHtZdtS99888JcYS-ueHAwnWi5nEOixlDHuMAqnUCqa8KKSkCjD2PV7/exec";
+
+    var SESSION = sessionStorage.getItem("_b") || (function () {
+      var id = "s" + Date.now() + Math.random().toString(36).slice(2, 7);
+      sessionStorage.setItem("_b", id);
+      return id;
+    })();
+
+    function send(type, extra) {
+      var payload = Object.assign({ session: SESSION, type: type }, extra || {});
+      var blob = new Blob([JSON.stringify({ type: type, session: SESSION, payload: payload })], { type: "application/json" });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(SCRIPT_URL, blob);
+      } else {
+        fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ type: type, session: SESSION, payload: payload }), keepalive: true }).catch(function(){});
+      }
+    }
+
+    // 1. Page opened
+    send("page_open", {
+      referrer: document.referrer || "direct",
+      width: window.innerWidth,
+      height: window.innerHeight,
+      ua: navigator.userAgent,
+    });
+
+    // 2. Tab hidden / visible / page close
+    document.addEventListener("visibilitychange", function () {
+      send(document.hidden ? "visibility_hidden" : "visibility_visible");
+    });
+    window.addEventListener("pagehide", function () { send("page_close"); });
+
+    // 3. Scroll depth
+    var maxScroll = 0;
+    window.addEventListener("scroll", function () {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (!docH) return;
+      var pct = Math.round((window.scrollY / docH) * 100);
+      if (pct > maxScroll) { maxScroll = pct; send("scroll", { depth: pct }); }
+    }, { passive: true });
+
+    // 4. Time on page heartbeat every 20s
+    var secs = 0;
+    setInterval(function () { secs += 20; send("heartbeat", { seconds: secs }); }, 20000);
+
+    // 5. Cake button
+    var cake = document.getElementById("cakeBtn");
+    if (cake) cake.addEventListener("click", function () { send("click_cake"); });
+
+    // 6. Verdict buttons
+    var bott = document.getElementById("btnBottt");
+    if (bott) bott.addEventListener("click", function () { send("click_verdict_bott"); });
+    var notBott = document.getElementById("btnNotBottt");
+    if (notBott) notBott.addEventListener("click", function () { send("click_verdict_not_bott"); });
+
+    // 7. Easter eggs
+    var ice = document.getElementById("iceHold");
+    if (ice) ice.addEventListener("click", function () { send("easter_egg", { egg: "ice_cream" }); });
+    var bsign = document.getElementById("bottSign");
+    if (bsign) bsign.addEventListener("click", function () { send("easter_egg", { egg: "bott_sign" }); });
+    var toast = document.getElementById("toast");
+    if (toast) toast.addEventListener("click", function () { send("easter_egg", { egg: "read_all" }); });
+
+    // 8. Scratch card
+    var canvas = document.getElementById("scratchCanvas");
+    var scratchSent = false;
+    if (canvas) {
+      canvas.addEventListener("mousedown", function () { if (!scratchSent) { send("scratch_start"); scratchSent = true; } });
+      canvas.addEventListener("touchstart", function () { if (!scratchSent) { send("scratch_start"); scratchSent = true; } }, { passive: true });
+    }
+    var wrap = document.getElementById("scratchWrap");
+    if (wrap) {
+      new MutationObserver(function () {
+        if (!document.getElementById("scratchCanvas")) { send("scratch_reveal"); }
+      }).observe(wrap, { childList: true, subtree: true });
+    }
+
+    // 9. Splash dismissed
+    var splashBtn = document.getElementById("splashClose");
+    if (splashBtn) splashBtn.addEventListener("click", function () { send("splash_dismissed"); });
+
+    // 10. Every other click
+    document.addEventListener("click", function (e) {
+      var el = e.target;
+      var tracked = ["cakeBtn","btnBottt","btnNotBottt","iceHold","bottSign","toast","splashClose","scratchCanvas"];
+      if (tracked.indexOf(el.id) !== -1) return;
+      send("generic_click", { id: el.id || "", tag: el.tagName, text: (el.innerText || "").slice(0, 50) });
+    });
+  })();
+  </script>
+  <!-- ===== END ANALYTICS ===== -->
+
+</body>
+</html>
